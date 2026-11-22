@@ -74,7 +74,7 @@ export const previewTags = (origin: string, id: string, meta: ShareMeta) => {
     url = `${origin}${sharePath(id)}`
   return [
     ["og:type", "website"],
-    ["og:site_name", "Inkline Town"],
+    ["og:site_name", "Sastra Town"],
     ["og:url", url],
     ["og:title", meta.title],
     ["og:description", meta.description],

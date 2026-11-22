@@ -34,7 +34,7 @@ export interface SceneNode {
 
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n))
 const DISTANCE = 6000, NEAR = 0.1, FAR = 14000
-const LAND = 0xe2e9e6, FROSTED = 0xe6edf1
+const LAND = 0xece3d2, FROSTED = 0xe6edf1
 
 /**
  * Counts what the GPU is asked to draw each frame (Pixi has no `renderer.info`):
@@ -134,7 +134,7 @@ export class GameScene {
     app.stage.addChild(this.world)
     const canvas = app.canvas
     canvas.className = "world-canvas"
-    canvas.setAttribute("aria-label", "Inkline Town 3D map. Drag to pan, right-drag to rotate, wheel to zoom.")
+    canvas.setAttribute("aria-label", "Sastra Town 3D map. Drag to pan, right-drag to rotate, wheel to zoom.")
     canvas.tabIndex = 0
     mount.append(canvas)
     this.world.root.addChild(this.objects, this.fish.group)

@@ -1,5 +1,5 @@
 {
-  "name": "inkline-town-deploy",
+  "name": "sastra-town-deploy",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.17.1",

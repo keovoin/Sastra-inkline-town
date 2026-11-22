@@ -26,13 +26,13 @@ import { goods, GROWN, home, kinds, ROCK_AMOUNT, type GoodId, type GroundId, typ
 import { cellOf, DIRS, key } from "../game/world/grid.ts"
 import { flat, GRID, toScreen, U, type Point } from "../game/world/iso.ts"
 
-export const ink = 0x3d4943
-const plateFill = 0xf5f6f2
-const roofFill = 0xf7f8f4
-const leftFill = 0xe9ebe5
-const rightFill = 0xdde0d9
-const roadFill = 0xe6e8e2
-const marking = 0xb4b9b1
+export const ink = 0x3a302a
+const plateFill = 0xf7f2e7
+const roofFill = 0xfaf5ea
+const leftFill = 0xece5d6
+const rightFill = 0xe0d7c4
+const roadFill = 0xe9e1d0
+const marking = 0xb5a88f
 const waterFill = 0xdfe8e6
 const soilFill = 0xece8dc
 const ripe = 0xcdb46a
@@ -227,8 +227,8 @@ const drawDoor = (g: Graphics, side: Side, a: number, H: number, fit: number, do
   const open = Math.round(top * door * 0.75)
   const frame = [p(-DOOR, 0, 0), p(DOOR, 0, 0), p(DOOR, 0, top), p(-DOOR, 0, top)]
   g.poly(flat(frame)).fill({ color: 0x8f9891 })
-  g.poly(flat([p(-DOOR, 0, open), p(DOOR, 0, open), p(DOOR, 0, top), p(-DOOR, 0, top)])).fill({ color: 0xeef0ea })
-  for (let z = top - 3; z > open; z -= 3) line(g, p(-DOOR, 0, z), p(DOOR, 0, z), DETAIL, 0x9aa29b)
+  g.poly(flat([p(-DOOR, 0, open), p(DOOR, 0, open), p(DOOR, 0, top), p(-DOOR, 0, top)])).fill({ color: 0xf5efe3 })
+  for (let z = top - 3; z > open; z -= 3) line(g, p(-DOOR, 0, z), p(DOOR, 0, z), DETAIL, 0xa2937e)
   outline(g, frame)
   if (fit > 0.5) {
     const out = AWNING_DEPTH * smooth((fit - 0.5) / 0.3)
@@ -597,7 +597,7 @@ const dresses: Readonly<Record<KindId, Dress>> = {
     yard: (g, a, p) => {
       const c = corner(a, p)
       clothLine(g, c, -a - 2.5 * U, -a + 5 * U, [0x8a58a8, 0xd6ae2e, 0x3d6db5])
-      sack(g, c, c, 0xeceee8)
+      sack(g, c, c, 0xf2ecdf)
     }
   },
   market: {
@@ -689,7 +689,7 @@ export const drawParkPiece = (g: Graphics, what: GroundId | PropId) => {
     }
     case "fountain":
       cylinder(g, 0, 0, 5 * U, 0, 4, 0xdfe3dc, 0xc9dde6)
-      cylinder(g, 0, 0, 1.2 * U, 4, 8, 0xdfe3dc, 0xeef0ea)
+      cylinder(g, 0, 0, 1.2 * U, 4, 8, 0xdfe3dc, 0xf5efe3)
       return
     case "statue":
       cylinder(g, 0, 0, 2.5 * U, 0, 6, 0xdfe3dc, stone)
@@ -1493,7 +1493,7 @@ export const carrierDress = (n: number): PersonDress => ({
 export const cartLook = (n: number): CartLook => ({ wheels: n < 0.3 ? 1 : 2, wood: pick(cartWoods, n * 3 + 0.2), spokes: n * 17 % 1 < 0.6 })
 /** A service walker in its building's colour: a market's with a cap, a chapel's in a hooded robe. */
 export const serviceDress = (color: number, n: number, faith: boolean): PersonDress => ({
-  coat: faith ? mix(color, ink, 0.35) : color, trim: faith ? color : 0xf7f8f4, skin: pick(skins, n * 13 + 0.1), hat: faith ? "hood" : "cap", long: faith
+  coat: faith ? mix(color, ink, 0.35) : color, trim: faith ? color : 0xfaf5ea, skin: pick(skins, n * 13 + 0.1), hat: faith ? "hood" : "cap", long: faith
 })
 /**
  * A resident out for a walk, dressed in their household's colour (see
@@ -1637,7 +1637,7 @@ const drawCart = (g: Graphics, look: CartLook, load: Load, d: Point, roll: numbe
 const drawHat = (g: Graphics, dress: PersonDress, y: number, facing: number) => {
   switch (dress.hat) {
     case "cap":
-      g.poly([-2.4, y + 0.2, -2.2, y - 1.4, -1, y - 2.4, 1, y - 2.4, 2.2, y - 1.4, 2.4, y + 0.2]).fill({ color: dress.trim === 0xf7f8f4 ? dress.coat : dress.trim }).stroke({ color: ink, width: 0.75 })
+      g.poly([-2.4, y + 0.2, -2.2, y - 1.4, -1, y - 2.4, 1, y - 2.4, 2.2, y - 1.4, 2.4, y + 0.2]).fill({ color: dress.trim === 0xfaf5ea ? dress.coat : dress.trim }).stroke({ color: ink, width: 0.75 })
       line(g, { x: 0, y: y + 0.1 }, { x: facing * 3.4, y: y + 0.4 }, 1, ink)
       return
     case "brim":
@@ -1786,8 +1786,8 @@ export class WalkerView extends Graphics {
 // ── The floor ─────────────────────────────────────────────────────────────
 
 /** The open water the land stands in: the page's background. */
-export const seaFill = 0xe2e9e6
-const landFill = 0xf0f2ec
+export const seaFill = 0xece3d2
+const landFill = 0xf6f1e6
 
 /**
  * The land (`mask`: "1" for land, by `key`): pale ground, a faint line
@@ -1817,7 +1817,7 @@ export const drawFloor = (g: Graphics, mask: string) => {
       }
     }
   }
-  g.stroke({ color: 0xe0e3db, width: DETAIL })
+  g.stroke({ color: 0xe6dcc9, width: DETAIL })
   for (let y = 0; y < GRID; y++) {
     for (let x = 0; x < GRID; x++) {
       if (!land(x, y)) continue

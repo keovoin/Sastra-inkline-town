@@ -184,10 +184,10 @@ export const page = {
   },
   /** The maker's credit: what each link is, read aloud. */
   credit: {
-    typeonce: "Typeonce Games: weitere Spiele vom Macher von Inkline Town",
-    ritmo: "ritmo auf GitHub: die ECS-Laufzeit, mit der Inkline Town gemacht ist",
-    madeWith: "Gemacht mit",
-    madeBy: "Gemacht von Typeonce",
+    sastra: "Sastra Town: die Seite des Spiels, auf der es gespielt und gemacht wird",
+    ritmo: "ritmo auf GitHub: die ECS-Laufzeit, mit der Sastra Town gemacht ist",
+    madeWith: "gemacht mit",
+    madeBy: "Sastra Town, gemacht mit ritmo",
     newTab: (label: string): string => `${label} (öffnet in einem neuen Tab)`
   },
 
@@ -495,7 +495,7 @@ export const page = {
 
   /** Founding a town: the charter. */
   charter: {
-    by: "von",
+    basedOn: "basiert auf Inkline Town von",
     sub: "Wähle das Land, dann lass den Ort bis zu seinem Ziel wachsen, bevor die Amtszeit endet.",
     land: {
       title: "Land",
@@ -628,30 +628,6 @@ export const page = {
       storageFailed: (e) => `Speichern fehlgeschlagen: ${e.reason}`,
       unsaveable: (e) => `Der Ort konnte nicht gespeichert werden: ${e.reason}`
     } satisfies Wording<Trouble>
-  },
-  /**
-   * News of the next Typeonce game (`ui/dom/brand/signup.ts`): the card at the first spring, and the panel on the
-   * reckoning. "Typeonce Games" is a name, and stays.
-   */
-  signup: {
-    /** The sign-up, read aloud. */
-    label: "Neue Spiele von Typeonce Games",
-    /** The card's top strip, in the town's own voice: the moment (in bold), and what it means. The first spring is always year 3's. */
-    moment: { lead: "Frühling im Jahr 3.", text: "Der Ort hat seinen ersten Winter überstanden." },
-    headline: "Spiele das nächste Typeonce-Spiel als Erstes",
-    body: "Inkline Town ist von Typeonce Games. Hinterlasse deine E-Mail-Adresse, und das nächste kostenlose Spiel erreicht dich am Tag seines Erscheinens.",
-    /** The field, read aloud, and what it shows while empty. */
-    email: "E-Mail-Adresse",
-    placeholder: "du@beispiel.de",
-    submit: "Neue Spiele erhalten",
-    keep: "Weiterspielen",
-    /** How a sign-up went, in the studio's words. */
-    outcome: {
-      ok: "Sieh in deinem Posteingang nach, um zu bestätigen.",
-      invalid_email: "Diese Adresse sieht nicht richtig aus.",
-      rate_limited: "Zu viele Versuche. Warte eine Minute und versuche es erneut.",
-      unavailable: "Das hat nicht geklappt. Versuche es erneut."
-    }
   },
   /** On the card shown while the town is drawn for the first time (the page's own HTML says it in English until the language is known). */
   loading: "der Ort wird gezeichnet…",

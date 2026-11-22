@@ -71,15 +71,15 @@ export const createCharter = (
     ui.founding = true
     dialog.replaceChildren()
     const card = el("div", "sheet wide")
-    const title = el("h2", "title", "Inkline Town ")
-    const by = el("small", "by", `${said.by} `)
-    const author = el("a", "", "Sandro Maglione") as HTMLAnchorElement
+    const title = el("h2", "title", "Sastra Town")
+    // The game is a fork: say whose town it grew from, on its own line, with the maker's name as a link.
+    const by = el("small", "by", `${said.basedOn} `)
+    const author = el("a", "", "Sandro Maglione")
     author.href = "https://www.sandromaglione.com/"
     author.target = "_blank"
     author.rel = "noopener"
     by.append(author)
-    title.append(by)
-    card.append(title, el("p", "sub", said.sub))
+    card.append(title, by, el("p", "sub", said.sub))
     const body = el("div", "charter")
     const options = el("div", "")
     const preview = el("div", "preview")

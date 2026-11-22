@@ -6,7 +6,7 @@ import "./style.css"
 
 const root = document.querySelector<HTMLElement>("#service-study")!
 root.innerHTML = `
-  <header><a href="/">Inkline Town</a><span>BUILDING STUDY / 02</span></header>
+  <header><a href="/">Sastra Town</a><span>BUILDING STUDY / 02</span></header>
   <section class="intro"><p class="eyebrow">Room to grow</p><h1>A familiar town.<br>A little more established.</h1><p>Two service upgrades, in the same pale stone and ink.<br>Both tiers keep their 2×2 plot. All four views share one scale.</p></section>
   <nav class="study-controls" aria-label="Model camera controls">
     <button id="reset">Original angle</button><button id="back">See the back</button>

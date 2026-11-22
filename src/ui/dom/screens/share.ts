@@ -53,7 +53,7 @@ export const createShare = <Camera>(
       controls.setSpeed(shareSpeed)
       return controls.toast(said.noPicture)
     }
-    const name = `inkline-town-${s.fate.state === "playing" ? `year-${s.season.year}` : `term-${s.fate.term}`}.png`
+    const name = `sastra-town-${s.fate.state === "playing" ? `year-${s.season.year}` : `term-${s.fate.term}`}.png`
     const caption = `${metaOf(facts).title} · ${metaOf(facts).description}`
     shareBox.replaceChildren()
     const sheet = el("div", "sheet")

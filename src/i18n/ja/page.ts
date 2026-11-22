@@ -12,8 +12,9 @@
  * Japanese interface lists a demand.
  *
  * The page sets a warning's lead in bold with a space before its text, and
- * the charter's "by" with a space before the author: so neither ends in a
- * colon here, which would leave a full-width colon and a space between them.
+ * the charter's line naming the game it grew from with a space before the
+ * author: so neither ends in a colon here, which would leave a full-width
+ * colon and a space between them.
  */
 import { COMMUTE, home, mood, park, type Category, type GoodId, type GroundId, type KindId, type LandId, type PropId, type SizeId, type Tier, type WinterId } from "../../game/content/index.ts"
 import type { Status } from "../../game/schema.ts"
@@ -154,10 +155,10 @@ export const page = {
   },
   /** The maker's credit: what each link is, read aloud. */
   credit: {
-    typeonce: "Typeonce Games：Inkline Townの作者によるほかのゲーム",
-    ritmo: "GitHubのritmo：Inkline Townを動かすECSランタイム",
+    sastra: "Sastra Town：ゲームの公式サイト（遊ぶのも作るのもここ）",
+    ritmo: "GitHubのritmo：Sastra Townを動かすECSランタイム",
     madeWith: "使用技術",
-    madeBy: "制作：Typeonce",
+    madeBy: "Sastra Town の使用技術",
     newTab: (label: string): string => `${label}（新しいタブで開く）`
   },
 
@@ -461,7 +462,7 @@ export const page = {
 
   /** Founding a town: the charter. */
   charter: {
-    by: "作",
+    basedOn: "原作: Inkline Town 作",
     sub: "土地を選び、任期が終わる前に町を目標まで育てましょう。",
     land: {
       title: "土地",
@@ -592,30 +593,6 @@ export const page = {
       storageFailed: (e) => `保存できませんでした：${e.reason}`,
       unsaveable: (e) => `町を保存できませんでした：${e.reason}`
     } satisfies Wording<Trouble>
-  },
-  /**
-   * News of the next Typeonce game (`ui/dom/brand/signup.ts`): the card at the first spring, and the panel on the
-   * reckoning. "Typeonce Games" is a name, and stays.
-   */
-  signup: {
-    /** The sign-up, read aloud. */
-    label: "Typeonce Gamesの新作",
-    /** The card's top strip, in the town's own voice: the moment (in bold), and what it means. The first spring is always year 3's. */
-    moment: { lead: "3年目の春。", text: "町は最初の冬を越えました。" },
-    headline: "Typeonceの次のゲームを、いち早く遊ぼう",
-    body: "Inkline TownはTypeonce Gamesが作っています。メールアドレスを残せば、次の無料ゲームを公開の日にお届けします。",
-    /** The field, read aloud, and what it shows while empty. */
-    email: "メールアドレス",
-    placeholder: "you@example.com",
-    submit: "新作を受け取る",
-    keep: "遊び続ける",
-    /** How a sign-up went, in the studio's words (as on typeonce.games). */
-    outcome: {
-      ok: "受信箱を確認して、登録を完了してください。",
-      invalid_email: "メールアドレスが正しくないようです。",
-      rate_limited: "試行回数が多すぎます。1分待ってから、もう一度お試しください。",
-      unavailable: "送信できませんでした。もう一度お試しください。"
-    }
   },
   /** On the card shown while the town is drawn for the first time (the page's own HTML says it in English until the language is known). */
   loading: "町を描いています…",

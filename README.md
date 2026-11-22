@@ -1,4 +1,4 @@
-# Inkline Town
+# Sastra Town
 
 **A town-builder drawn in ink, played a term at a time.** You are the mayor
 for a term of 45, 60, or 90 minutes, and then another, for as long as the town
@@ -6,7 +6,10 @@ stands. Lay the roads, house the settlers, build the chains that feed and
 clothe them, and raise a hamlet to a village, a town, and a city of
 burghers. Or watch it go bankrupt, revolt, or empty out.
 
-<p align="center"><a href="https://inkline.typeonce.games"><b>▶ Play Inkline Town in your browser</b></a> · free, nothing to install, saves stay on your device</p>
+Sastra Town is a fork of [Inkline Town](https://github.com/SandroMaglione/inkline-town)
+by Sandro Maglione; see [License](#license) below.
+
+<p align="center"><a href="https://town.sastra.tech"><b>▶ Play Sastra Town in your browser</b></a> · free, nothing to install, saves stay on your device</p>
 
 <a href="docs/media/inkline-town.mp4">
   <picture>
@@ -17,7 +20,7 @@ burghers. Or watch it go bankrupt, revolt, or empty out.
 
 <p align="center"><sub>Thirty seconds in a town 80 minutes old, as it plays at double speed. <a href="docs/media/inkline-town.mp4">Watch it in full quality</a>.</sub></p>
 
-Inkline Town plays like a small Anno in a small box. Every building, cart, and
+Sastra Town plays like a small Anno in a small box. Every building, cart, and
 person is drawn live in thin 3D line art. Pan, zoom and rotate the island;
 every map is new, and every
 term ends with a verdict and the story of how you got there.
@@ -151,7 +154,7 @@ filling as the carts bring the materials.
 
 ## Play
 
-**[Play Inkline Town at inkline.typeonce.games](https://inkline.typeonce.games).**
+**[Play Sastra Town at town.sastra.tech](https://town.sastra.tech).**
 It runs in the browser, on a computer or a phone. Saves stay in your browser,
 and the town autosaves every two minutes of play. Share a picture of your
 town, or a link that opens it running for anyone, who can then play on from
@@ -167,7 +170,7 @@ pnpm dev
 
 ## License
 
-Apache 2.0 ([LICENSE](LICENSE)). Keep the [NOTICE](NOTICE) crediting Sandro Maglione at [typeonce.games](https://typeonce.games); the Typeonce name and logo are not covered.
+Apache 2.0 ([LICENSE](LICENSE)). Sastra Town is a fork of Inkline Town, so keep the [NOTICE](NOTICE) crediting Sandro Maglione at [typeonce.games](https://typeonce.games); the Typeonce name and logo are not covered, and are not used here.
 
 ---
 

@@ -178,10 +178,10 @@ export const page = {
   },
   /** The maker's credit: what each link is, read aloud. */
   credit: {
-    typeonce: "Typeonce Games: más juegos del autor de Inkline Town",
-    ritmo: "ritmo en GitHub: el runtime ECS con el que está hecho Inkline Town",
-    madeWith: "Hecho con",
-    madeBy: "Hecho por Typeonce",
+    sastra: "Sastra Town: la web del juego, donde se juega y se hace",
+    ritmo: "ritmo en GitHub: el runtime ECS con el que está hecho Sastra Town",
+    madeWith: "hecho con",
+    madeBy: "Sastra Town, hecho con ritmo",
     newTab: (label: string): string => `${label} (se abre en una pestaña nueva)`
   },
 
@@ -490,7 +490,7 @@ export const page = {
 
   /** Founding a town: the charter. */
   charter: {
-    by: "de",
+    basedOn: "basado en Inkline Town, de",
     sub: "Elige la tierra, y haz crecer el pueblo hasta su objetivo antes de que acabe el mandato.",
     land: {
       title: "tierra",
@@ -623,26 +623,6 @@ export const page = {
       storageFailed: (e) => `No se ha podido guardar: ${e.reason}`,
       unsaveable: (e) => `No se ha podido guardar el pueblo: ${e.reason}`
     } satisfies Wording<Trouble>
-  },
-  /**
-   * News of the next Typeonce game (`ui/dom/brand/signup.ts`): the card at the first spring, and the panel on the
-   * reckoning. "Typeonce Games" is a name, and stays.
-   */
-  signup: {
-    label: "Juegos nuevos de Typeonce Games",
-    moment: { lead: "Primavera del año 3.", text: "El pueblo ha superado su primer invierno." },
-    headline: "Juega antes que nadie al próximo juego de Typeonce",
-    body: "Inkline Town es obra de Typeonce Games. Deja tu correo y el próximo juego gratuito te llegará el día que salga.",
-    email: "Correo electrónico",
-    placeholder: "tu@ejemplo.com",
-    submit: "Recibir juegos nuevos",
-    keep: "Seguir jugando",
-    outcome: {
-      ok: "Revisa tu correo para confirmar.",
-      invalid_email: "Esa dirección no parece correcta.",
-      rate_limited: "Demasiados intentos. Espera un minuto y vuelve a intentarlo.",
-      unavailable: "No ha funcionado. Vuelve a intentarlo."
-    }
   },
   /** On the card shown while the town is drawn for the first time (the page's own HTML says it in English until the language is known). */
   loading: "dibujando el pueblo…",

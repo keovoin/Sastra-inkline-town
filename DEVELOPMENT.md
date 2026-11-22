@@ -1,8 +1,10 @@
-# Developing Inkline Town
+# Developing Sastra Town
 
 [← back to the README](README.md)
 
-Inkline Town is a TypeScript game. The simulation runs on the
+Sastra Town is a TypeScript game, a fork of [Inkline
+Town](https://github.com/SandroMaglione/inkline-town) by Sandro Maglione (the
+[NOTICE](NOTICE) carries the attribution). The simulation runs on the
 [Ritmo](https://github.com/typeonce-dev/ritmo) ECS at a fixed step and
 knows nothing of the page; [PixiJS 3D](https://github.com/pixijs/3d) (`@pixi/3d`, on WebGPU where the browser has it and WebGL elsewhere) draws the 3D world;
 Pixi renders the original menu thumbnails; saving is
@@ -594,30 +596,6 @@ translate it (grammar first: what a noun needs in that language), end
 `test/i18n.test.ts` then holds it to naming every upgrade, wording every
 event and notice with only tokens the game knows, and saying the same
 things as English.
-## News of the next game
-
-Typeonce Games makes free browser games; a player can leave an email to hear
-when the next one ships (`src/ui/dom/brand/signup.ts`, under the studio's mark
-from the credit). It shows in two places, both when the town waits anyway:
-
-- **At the first spring**: when the town's first winter ends (the start of year 3,
-  a third of the way into the first term), a card rises above the tool bar and
-  the town pauses under it (`brand/spring-card.ts`). "Keep playing", the ×, or
-  Esc put it away and the town goes on at the speed it had. It waits while the
-  mayor is in the middle of something (a stroke, a panel, a fold, a dialog, a toast).
-- **On the reckoning**, under its buttons, at every end of term.
-
-Signing up hides both for good on that device; closing either hides both for a
-day. `localStorage["inkline-town/signup"]` keeps which (never a save's key).
-Never on the founding screen or a visit to a shared town.
-
-The address goes to `https://typeonce.games/api/subscribe`, which answers only
-typeonce.games and its subdomains. Anywhere else (`pnpm dev`, a preview) the
-form answers itself and sends nothing: an address without `@` is refused,
-`limit@…` is told to wait, `down@…` finds the service down, and the rest
-succeed. Every state is on `/ui-kit.html`. To see the card in the game, load a
-town from before minute 15 of a 45-minute term and `town.advance(60)`; to see it
-again, `localStorage.removeItem("inkline-town/signup")`.
 
 ## Testing
 
@@ -654,10 +632,6 @@ on the same town with its own winters, and a long reign of five terms ends
 each on time, starts the crown's tally afresh each term, thins its older
 history, keeps its chronicle capped, and keeps its save in bounds.
 
-`test/signup.test.ts` checks when the sign-up may show (signed up, closed
-less than or more than a day ago), that it keeps to its own key, and that
-nothing is sent from anywhere but typeonce.games.
-
 `test/share.test.ts` checks the server's routes and what they refuse, and
 carries a real town through them into another headless town, which must
 then play on step for step the same as the original.
@@ -692,10 +666,9 @@ pnpm release --profile admin --yes --no-input
 
 Release from an up-to-date `main`. The release command checks the game's
 types and simulation and the deployment config, then Alchemy builds and
-deploys the game to <https://inkline.typeonce.games>. Alchemy attaches that
+deploys the game to <https://town.sastra.tech>. Alchemy attaches that
 custom domain to the `prod` Worker and creates its DNS record and certificate
-in the `typeonce.games` Cloudflare zone (the old <https://inkline.typeonce.dev>
-301s to it). Check that the game opens, save/load
+in the `sastra.tech` Cloudflare zone. Check that the game opens, save/load
 works, and a shared link opens and unfurls there after each release.
 
 `admin` is the existing local Alchemy Cloudflare profile. On another

@@ -36,7 +36,7 @@ const introductions: Partial<Record<Family, { heading: string; eyebrow: string; 
   trades: { heading: "Built for the job.<br>The same ink.", eyebrow: "The second building batch", description: "Loading aprons, a fishing net, an open oven and a working loom. Inspect the equipment and entrances from every side.", aside: "6 revised buildings<br>Original plots<br><span>Timber loading doors, open bays,<br>and equipment for each trade.</span>" }
 }
 const root = document.querySelector<HTMLElement>("#review")!
-root.innerHTML = `<header><a href="/">Inkline Town</a><span>TOWN MODEL REVIEW</span><a href="/map-lab.html">Town map ↗</a></header>
+root.innerHTML = `<header><a href="/">Sastra Town</a><span>TOWN MODEL REVIEW</span><a href="/map-lab.html">Town map ↗</a></header>
   <section class="intro"><div><p class="eyebrow">A town with a little more life</p><h1>New places.<br>The same ink.</h1><p>Inspect the models together, turn them around, then open any one for a closer look.</p></div><aside>7 buildings<br>3 park furnishings<br>3 home tiers<br><span>Plus people, hazards, paving,<br>snow and signs of wear.</span></aside></section>
   <nav aria-label="Model collections"></nav><section class="camera"><label>Turn the models <input aria-label="Model rotation" type="range" min="-180" max="180" value="0"><output>0°</output></label><button id="rear">See the back</button><button id="reset">Reset view</button><button id="sheet">Save model sheet</button><a id="sheet-link" hidden download>Download sheet ↗</a><label>View <select aria-label="View elevation"><option value="30">Street angle</option><option value="50">From above</option><option value="15">Near the ground</option></select></label></section>
   <section class="grid" aria-label="3D models"></section><footer><a href="/proportion-review.html">Before / after proportions ↗</a> · <a href="/park-lab.html">Built park & running water ↗</a> · <a href="/effects-lab.html">Animated house effects ↗</a> · Drag a model to turn the collection · <a href="/asset-lab.html">Full asset catalogue ↗</a> · <a href="/">Play this town ↗</a></footer>`
@@ -120,8 +120,8 @@ root.querySelector<HTMLButtonElement>("#sheet")!.onclick = () => {
   const canvas = document.createElement("canvas"), ctx = canvas.getContext("2d")!, columns = family === "handoff" ? 2 : 3, width = family === "handoff" ? 600 : 400, height = 350
   canvas.width = columns * width; canvas.height = 100 + Math.ceil(models.length / columns) * height
   ctx.fillStyle = "#f0f2ec"; ctx.fillRect(0, 0, canvas.width, canvas.height)
-  ctx.fillStyle = "#3d4943"; ctx.font = "30px Georgia"; ctx.fillText(`Inkline Town / ${families[family].title}`, 30, 48)
-  ctx.font = "13px monospace"; ctx.fillText(`Inkline Town · ${Math.round(yaw)}° rotation · ${pitch}° elevation`, 30, 76)
+  ctx.fillStyle = "#3d4943"; ctx.font = "30px Georgia"; ctx.fillText(`Sastra Town / ${families[family].title}`, 30, 48)
+  ctx.font = "13px monospace"; ctx.fillText(`Sastra Town · ${Math.round(yaw)}° rotation · ${pitch}° elevation`, 30, 76)
   models.forEach((model, i) => {
     place(model, width, 270)
     const x = (i % columns) * width, y = 100 + Math.floor(i / columns) * height

@@ -1,7 +1,7 @@
 /**
- * The maker's credit: the Typeonce pixel lockup, a link to typeonce.games,
- * and "Made with ritmo", a link to the GitHub repository of the ECS runtime
- * the town is built on. Two places carry it, both out of the way of play:
+ * The maker's credit: "Sastra Town", a link to the game's own site, and
+ * "made with ritmo", a link to the GitHub repository of the ECS runtime the
+ * town is built on. Two places carry it, both out of the way of play:
  *
  * - `corner`: a small, pale note just above the system bar in the bottom
  *   right, quieter than the town's own cards. It rides with the bar, never
@@ -9,27 +9,16 @@
  * - `line`: a footer along the bottom of the charter and the reckoning, the two
  *   moments the town is waiting anyway.
  *
- * The sign-up for news of the next game (`signup.ts`) wears the same mark
- * (`createMark`), so the two read as one studio.
- *
  * Every link is a real `<a>` that opens a new tab, so the town is never left.
  * While that tab is in front the town's frames stop (the loop clamps a frame to
  * a quarter of a second), so the term does not run on while the mayor is away.
  */
 import type { Catalog } from "../../../i18n/index.ts"
-import { PIXEL_LETTERS, PIXEL_MARK_32, PIXEL_WORDMARK } from "./pixel-mark.ts"
 
-/** The home of the maker's games. */
-export const typeonceSite = "https://typeonce.games"
+/** The game's own home: where it is played, and where it is made. */
+export const sastraSite = "https://sastra.tech"
 /** The ECS runtime the simulation runs on: its GitHub repository. */
 export const ritmoSite = "https://github.com/typeonce-dev/ritmo"
-
-// The brand's own layout: the letters' x-height starts on row 13 of the 32 px
-// mark, two pixels after the mark and two between letters.
-const MARK_SIZE = 32
-const MARK_TO_TEXT = 2
-const LETTER_GAP = 2
-const TEXT_TOP = 13
 
 /** The filled runs of one row of pixel art, as path commands at (`x`, `y`). */
 const rowPath = (row: string, x: number, y: number): string => {
@@ -45,17 +34,7 @@ const rowPath = (row: string, x: number, y: number): string => {
 }
 const art = (rows: ReadonlyArray<string>, x: number, y: number): string => rows.map((row, i) => rowPath(row, x, y + i)).join("")
 
-let letterX = MARK_SIZE + MARK_TO_TEXT
-const letters = PIXEL_WORDMARK.map((letter) => {
-  const rows = PIXEL_LETTERS[letter]
-  const path = art(rows, letterX, TEXT_TOP)
-  letterX += (rows[0]?.length ?? 0) + LETTER_GAP
-  return path
-}).join("")
-const lockupWidth = letterX - LETTER_GAP
-const lockupPath = art(PIXEL_MARK_32, 0, 0) + letters
-
-/** An arrow pointing up and out, in the lockup's own pixels. */
+/** An arrow pointing up and out, in pixels. */
 const ARROW = ["..#####", "..#####", "....###", "...####", "..##.##", ".##....", "##....."]
 const arrowPath = art(ARROW, 0, 0)
 
@@ -93,22 +72,19 @@ const text = (className: string, value: string): HTMLSpanElement => {
   return span
 }
 
-/** The two links, `lockup` CSS pixels tall for the mark. The names (Typeonce, ritmo) are names: only what is said around them is the language's. */
-const links = (t: Catalog, lockup: number): Array<Node> => [
-  link(t, typeonceSite, t.page.credit.typeonce, svg(lockupPath, lockupWidth, MARK_SIZE, lockup, "lockup")),
+/** The two links. The names (Sastra Town, ritmo) are names: only what is said around them is the language's. */
+const links = (t: Catalog): Array<Node> => [
+  link(t, sastraSite, t.page.credit.sastra, text("name", "Sastra Town")),
   text("dot", "·"),
   link(t, ritmoSite, t.page.credit.ritmo, text("what", t.page.credit.madeWith), text("name", "ritmo"), svg(arrowPath, ARROW.length, ARROW.length, 7, "arrow"))
 ]
-
-/** The Typeonce mark alone, `size` CSS pixels square: the lockup's own pixels. */
-export const createMark = (size: number): SVGSVGElement => svg(art(PIXEL_MARK_32, 0, 0), MARK_SIZE, MARK_SIZE, size, "mark")
 
 /** The note in the bottom-right corner. */
 export const createCreditCorner = (t: Catalog): HTMLElement => {
   const note = document.createElement("nav")
   note.className = "credit corner"
   note.setAttribute("aria-label", t.page.credit.madeBy)
-  note.append(...links(t, 16))
+  note.append(...links(t))
   return note
 }
 
@@ -120,6 +96,6 @@ export const createCreditLine = (t: Catalog, lead?: HTMLElement): HTMLElement =>
     lead.classList.add("lead")
     line.append(lead)
   }
-  line.append(...links(t, 16))
+  line.append(...links(t))
   return line
 }

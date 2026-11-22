@@ -183,10 +183,10 @@ export const page = {
   },
   /** The maker's credit: what each link is, read aloud. */
   credit: {
-    typeonce: "Typeonce Games: altri giochi dall'autore di Inkline Town",
-    ritmo: "ritmo su GitHub: il runtime ECS con cui è fatto Inkline Town",
-    madeWith: "Fatto con",
-    madeBy: "Fatto da Typeonce",
+    sastra: "Sastra Town: il sito del gioco, dove si gioca e si fa",
+    ritmo: "ritmo su GitHub: il runtime ECS con cui è fatto Sastra Town",
+    madeWith: "fatto con",
+    madeBy: "Sastra Town, fatto con ritmo",
     newTab: (label: string): string => `${label} (si apre in una nuova scheda)`
   },
 
@@ -494,7 +494,7 @@ export const page = {
 
   /** Founding a town: the charter. */
   charter: {
-    by: "di",
+    basedOn: "basato su Inkline Town di",
     sub: "Scegli la terra, poi fai crescere il paese fino al suo obiettivo prima che finisca il mandato.",
     land: {
       title: "terra",
@@ -627,26 +627,6 @@ export const page = {
       storageFailed: (e) => `Impossibile salvare: ${e.reason}`,
       unsaveable: (e) => `Impossibile salvare il paese: ${e.reason}`
     } satisfies Wording<Trouble>
-  },
-  /**
-   * News of the next Typeonce game (`ui/dom/brand/signup.ts`): the card at the first spring, and the panel on the
-   * reckoning. "Typeonce Games" is a name, and stays.
-   */
-  signup: {
-    label: "Nuovi giochi di Typeonce Games",
-    moment: { lead: "Primavera dell'anno 3.", text: "Il paese ha superato il suo primo inverno." },
-    headline: "Gioca per primo al prossimo gioco Typeonce",
-    body: "Inkline Town è fatto da Typeonce Games. Lascia la tua email e il prossimo gioco gratuito ti arriva il giorno in cui esce.",
-    email: "Indirizzo email",
-    placeholder: "tu@esempio.it",
-    submit: "Ricevi i nuovi giochi",
-    keep: "Continua a giocare",
-    outcome: {
-      ok: "Controlla la posta per confermare.",
-      invalid_email: "Questo indirizzo non sembra giusto.",
-      rate_limited: "Troppi tentativi. Aspetta un minuto e riprova.",
-      unavailable: "Non è andata a buon fine. Riprova."
-    }
   },
   /** On the card shown while the town is drawn for the first time (the page's own HTML says it in English until the language is known). */
   loading: "si disegna il paese…",

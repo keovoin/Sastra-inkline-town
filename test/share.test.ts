@@ -14,7 +14,7 @@ import { DAILY_SHARES, handle, memoryBucket, type Env, type Limiter } from "../s
 import { checkMeta, ID_PATTERN, newId, pictureType, TOWN_LIMIT } from "../src/platform/share/format.ts"
 import { headless, type Headless } from "../src/game/headless.ts"
 
-const PAGE = `<!doctype html><html><head><title>Inkline Town</title></head><body><div id="app"></div></body></html>`
+const PAGE = `<!doctype html><html><head><title>Sastra Town</title></head><body><div id="app"></div></body></html>`
 const ORIGIN = "https://inkline.test"
 
 const setup = () => {
@@ -30,7 +30,7 @@ const setup = () => {
 
 /** A JPEG's first bytes, then anything. */
 const jpeg = () => new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 0x10, 0x4a, 0x46, 0x49, 0x46, 0, 1, 2, 3])
-const meta = { title: "Inkline Town · The town is complete", description: "Large, fair land · 60-minute term · 581 residents" }
+const meta = { title: "Sastra Town · The town is complete", description: "Large, fair land · 60-minute term · 581 residents" }
 
 const form = (parts: { town?: Uint8Array; picture?: Uint8Array; meta?: unknown }) => {
   const body = new FormData()
@@ -61,13 +61,13 @@ test("a town shared is given back as it was sent, with its picture", async () =>
 
 test("a shared town's page carries its preview, escaped", async () => {
   const { call } = setup()
-  const lines = { title: `Inkline Town · "<b>bold</b>" & co`, description: "Small, rich land" }
+  const lines = { title: `Sastra Town · "<b>bold</b>" & co`, description: "Small, rich land" }
   const made = await call("/api/towns", form({ town: gzipSync("{}"), picture: jpeg(), meta: lines }))
   const { id } = (await made.json()) as { id: string }
   const page = await call(`/t/${id}`)
   assert.equal(page.status, 200)
   const html = await page.text()
-  assert.match(html, /<title>Inkline Town · &quot;&lt;b&gt;bold&lt;\/b&gt;&quot; &amp; co<\/title>/)
+  assert.match(html, /<title>Sastra Town · &quot;&lt;b&gt;bold&lt;\/b&gt;&quot; &amp; co<\/title>/)
   assert.ok(html.includes(`<meta property="og:image" content="${ORIGIN}/api/towns/${id}/picture" />`))
   assert.ok(html.includes(`<meta name="twitter:card" content="summary_large_image" />`))
   assert.ok(!html.includes("<b>bold</b>"))

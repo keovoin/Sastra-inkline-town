@@ -193,10 +193,10 @@ export const page = {
   },
   /** The maker's credit: what each link is, read aloud. */
   credit: {
-    typeonce: "Typeonce Games : d'autres jeux de l'auteur d'Inkline Town",
-    ritmo: "ritmo sur GitHub : le runtime ECS avec lequel Inkline Town est fait",
-    madeWith: "Fait avec",
-    madeBy: "Fait par Typeonce",
+    sastra: "Sastra Town : le site du jeu, où il se joue et se fabrique",
+    ritmo: "ritmo sur GitHub : le runtime ECS avec lequel Sastra Town est fait",
+    madeWith: "fait avec",
+    madeBy: "Sastra Town, fait avec ritmo",
     newTab: (label: string): string => `${label} (s'ouvre dans un nouvel onglet)`
   },
 
@@ -506,7 +506,7 @@ export const page = {
 
   /** Founding a town: the charter. */
   charter: {
-    by: "par",
+    basedOn: "d'après Inkline Town, par",
     sub: "Choisissez la terre, puis faites grandir la ville jusqu'à son objectif avant la fin du mandat.",
     land: {
       title: "terre",
@@ -639,26 +639,6 @@ export const page = {
       storageFailed: (e) => `Sauvegarde impossible : ${e.reason}`,
       unsaveable: (e) => `Impossible de sauvegarder la ville : ${e.reason}`
     } satisfies Wording<Trouble>
-  },
-  /**
-   * News of the next Typeonce game (`ui/dom/brand/signup.ts`): the card at the first spring, and the panel on the
-   * reckoning. "Typeonce Games" is a name, and stays.
-   */
-  signup: {
-    label: "Les nouveaux jeux de Typeonce Games",
-    moment: { lead: "Printemps de l'an 3.", text: "La ville a passé son premier hiver." },
-    headline: "Jouez en premier au prochain jeu Typeonce",
-    body: "Inkline Town est fait par Typeonce Games. Laissez votre e-mail et le prochain jeu gratuit vous parvient le jour de sa sortie.",
-    email: "Adresse e-mail",
-    placeholder: "vous@exemple.fr",
-    submit: "Recevoir les nouveaux jeux",
-    keep: "Continuer à jouer",
-    outcome: {
-      ok: "Vérifiez votre boîte de réception pour confirmer.",
-      invalid_email: "Cette adresse ne semble pas correcte.",
-      rate_limited: "Trop d'essais. Attendez une minute et réessayez.",
-      unavailable: "Ça n'a pas marché. Réessayez."
-    }
   },
   /** On the card shown while the town is drawn for the first time (the page's own HTML says it in English until the language is known). */
   loading: "on dessine la ville…",

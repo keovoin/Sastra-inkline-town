@@ -9,16 +9,14 @@ import * as Effect from "effect/Effect"
 const rootDir = fileURLToPath(new URL("..", import.meta.url))
 
 // Only production claims the custom domain; previews stay on workers.dev.
-const productionDomain = "inkline.typeonce.games"
-
-// The old address (inkline.typeonce.dev) 301s here from a redirect
-// Worker in the typeonce-dev repository, so existing links keep working.
+// The domain is the owner's own, in the sastra.tech Cloudflare zone, and is set here.
+const productionDomain = "town.sastra.tech"
 
 /** Shared towns are kept this long, so the bucket stays within the free 10 GB. */
 const SHARE_DAYS = 180
 
 export default Alchemy.Stack(
-  "inkline-town",
+  "sastra-town",
   {
     providers: Cloudflare.providers(),
     // Share deployment state across checkouts through the Cloudflare account.

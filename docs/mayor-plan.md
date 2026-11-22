@@ -195,7 +195,7 @@ of game and 60 minutes of idling.
 
 ## 2. What similar games do, and what they leave out
 
-| Game | Borrow this | Why it fits Inkline Town |
+| Game | Borrow this | Why it fits Sastra Town |
 |------|-------------|--------------------------|
 | **Anno 1800 / 1404** | Five or more population tiers, each with its own basic and luxury needs. **Each tier's jobs need workers of that tier.** NPC traders buy and sell. Quests. A newspaper that can be bent with propaganda. | Tier-specific workforce makes upgrading homes a real trade-off, and the quests give structure. |
 | **Caesar III / Pharaoh / Zeus** | Walker coverage (we already have this). **Desirability** of land drives home evolution. Fire and collapse risk is handled by walkers. **Requests from Rome** with a deadline and a "favor" score. A wages slider. Festivals. | This matches our walker model closely. Requests give the mayor outside pressure. |

@@ -59,7 +59,7 @@ export function writeGlb(asset: InkAsset): ArrayBuffer {
   if (asset.fountains?.length) extras.inklineFountains = asset.fountains
   nodes.push({ name: asset.id, children: nodes.map((_, i) => i), ...(Object.keys(extras).length ? { extras } : {}) })
   const json = {
-    asset: { version: "2.0", generator: "Inkline Town" },
+    asset: { version: "2.0", generator: "Sastra Town" },
     extensionsUsed: ["KHR_materials_unlit"],
     scene: 0,
     scenes: [{ nodes: [nodes.length - 1] }],

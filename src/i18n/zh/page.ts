@@ -4,8 +4,7 @@
  * a message's tokens become. The same entries as English, part for part
  * (`satisfies` holds it to them), in the words of senshinya's fork wherever
  * it had the same thing to say; the parts the page has gained since (the
- * language menu, the maker's credit, the sign-up for the next game) were
- * written here, in the same words.
+ * language menu, the maker's credit) were written here, in the same words.
  *
  * Buttons, headings, and a panel's rows are short nouns or verbs ("交付",
  * "维护费"); what is read as sentences (behind an ⓘ, in a dialog) ends in
@@ -13,8 +12,9 @@
  * a string, as in English, and Chinese puts it where it reads.
  *
  * The page sets a warning's lead in bold with a space before its text, and
- * the charter's "by" with a space before the author: so neither ends in a
- * colon here, which would leave a full-width colon and a space between them.
+ * the charter's line naming the game it grew from with a space before the
+ * author: so neither ends in a colon here, which would leave a full-width
+ * colon and a space between them.
  */
 import { COMMUTE, home, mood, park, type Category, type GoodId, type GroundId, type KindId, type LandId, type PropId, type SizeId, type Tier, type WinterId } from "../../game/content/index.ts"
 import type { Status } from "../../game/schema.ts"
@@ -155,10 +155,10 @@ export const page = {
   },
   /** The maker's credit: what each link is, read aloud. */
   credit: {
-    typeonce: "Typeonce Games：Inkline Town 作者的更多游戏",
-    ritmo: "GitHub 上的 ritmo：制作 Inkline Town 所用的 ECS 运行时",
+    sastra: "Sastra Town：游戏官网，在这里游玩，也在这里制作",
+    ritmo: "GitHub 上的 ritmo：制作 Sastra Town 所用的 ECS 运行时",
     madeWith: "基于",
-    madeBy: "由 Typeonce 制作",
+    madeBy: "Sastra Town，基于 ritmo",
     newTab: (label: string): string => `${label}（在新标签页中打开）`
   },
 
@@ -462,7 +462,7 @@ export const page = {
 
   /** Founding a town: the charter. */
   charter: {
-    by: "作者",
+    basedOn: "改编自 Inkline Town，作者",
     sub: "选择地图，在任期结束前达成城镇发展目标。",
     land: {
       title: "地图大小",
@@ -593,30 +593,6 @@ export const page = {
       storageFailed: (e) => `保存失败：${e.reason}`,
       unsaveable: (e) => `无法保存城镇：${e.reason}`
     } satisfies Wording<Trouble>
-  },
-  /**
-   * News of the next Typeonce game (`ui/dom/brand/signup.ts`): the card at the first spring, and the panel on the
-   * reckoning. "Typeonce Games" is a name, and stays.
-   */
-  signup: {
-    /** The sign-up, read aloud. */
-    label: "Typeonce Games 的新游戏",
-    /** The card's top strip, in the town's own voice: the moment (in bold), and what it means. The first spring is always year 3's. */
-    moment: { lead: "第 3 年，春季到来。", text: "城镇熬过了第一个冬季。" },
-    headline: "抢先玩到 Typeonce 的下一款游戏",
-    body: "Inkline Town 由 Typeonce Games 制作。留下邮箱，下一款免费游戏发布当天就会送到你手中。",
-    /** The field, read aloud, and what it shows while empty. */
-    email: "邮箱地址",
-    placeholder: "you@example.com",
-    submit: "获取新游戏",
-    keep: "继续游戏",
-    /** How a sign-up went, in the studio's words (as on typeonce.games). */
-    outcome: {
-      ok: "请查收邮件以确认订阅。",
-      invalid_email: "这个邮箱地址似乎不正确。",
-      rate_limited: "尝试次数过多，请稍等一分钟再试。",
-      unavailable: "提交失败，请重试。"
-    }
   },
   /** On the card shown while the town is drawn for the first time (the page's own HTML says it in English until the language is known). */
   loading: "正在绘制城镇…",

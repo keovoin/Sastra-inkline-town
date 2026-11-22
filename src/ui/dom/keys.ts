@@ -9,8 +9,8 @@ import type { Controls } from "./controls.ts"
 
 /**
  * `sheet.escape`: Esc closes the sheet or card open over the map, if any (`true`: that was all Esc did);
- * `sheet.blocked`: the keys are not the map's now. Keys typed in a field (the sign-up's address, a share
- * link) are the field's: none of them reaches the town.
+ * `sheet.blocked`: the keys are not the map's now. Keys typed in a field (a share link) are the field's:
+ * none of them reaches the town.
  */
 export const bindKeys = (
   ui: Interaction,

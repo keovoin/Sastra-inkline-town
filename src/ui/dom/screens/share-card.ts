@@ -57,7 +57,7 @@ export const cardFacts = (t: Catalog, s: Stats): CardFacts => {
 
 /** A card's lines for a link preview. The game's name is its name in every language. */
 export const metaOf = (facts: CardFacts): ShareMeta => ({
-  title: `Inkline Town · ${facts.headline}`,
+  title: `Sastra Town · ${facts.headline}`,
   description: `${facts.land} · ${facts.numbers.map((n) => `${n.value} ${n.label}`).join(" · ")}`
 })
 
@@ -124,7 +124,7 @@ export const drawCard = async (picture: HTMLCanvasElement, facts: CardFacts, sit
   g.fillStyle = MUTED
   g.font = `700 13px ${FONT}`
   g.letterSpacing = "3px"
-  g.fillText("INKLINE TOWN", 86, top + 40)
+  g.fillText("SASTRA TOWN", 86, top + 40)
   g.letterSpacing = "0px"
   const numbersWidth = 4 * 128
   const textWidth = W - numbersWidth - 86 - 56
