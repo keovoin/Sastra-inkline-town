@@ -10,7 +10,7 @@ const rootDir = fileURLToPath(new URL("..", import.meta.url))
 
 // Only production claims the custom domain; previews stay on workers.dev.
 // The domain is the owner's own, in the sastra.tech Cloudflare zone, and is set here.
-const productionDomain = "town.sastra.tech"
+const productionDomain = "ink.sastra.tech"
 
 /** Shared towns are kept this long, so the bucket stays within the free 10 GB. */
 const SHARE_DAYS = 180

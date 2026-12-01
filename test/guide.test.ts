@@ -34,7 +34,7 @@ const limit = (t: Catalog, english: number) => (t.locale === en.locale ? english
  */
 const columns = (text: string): number => [...text].reduce((n, character) => n + (/[\u1100-\u115F\u2E80-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFF60\uFFE0-\uFFE6]/.test(character) ? 2 : 1), 0)
 /** Where a sentence ends: a full stop, a question or an exclamation before a space or the end; or its like in a script that sets no space after it (。！？). */
-const sentenceEnds = /[.!?](\s|$)|[。！？]/g
+const sentenceEnds = /[.!?](\s|$)|[。！？]|។/g
 /** How many times a message leaves a word to the device ({tap|click}). */
 const deviceChoices = (text: string): number => text.match(/\{[^{}|]*\|[^{}|]*\}/g)?.length ?? 0
 

@@ -637,6 +637,8 @@ kbd.key {
 .language-menu {
   position: fixed; z-index: 12; display: none; flex-direction: column; gap: 1px; min-width: 128px; padding: 5px;
   background: #faf5ea; border: 1px solid #cfc2a8; border-radius: 8px; box-shadow: 0 2px 0 #e5dbc8;
+  /* A language added after this one made the list taller than a short screen: it scrolls rather than running off. */
+  max-height: calc(100vh - 16px); overflow-y: auto;
 }
 .language-menu.open { display: flex; }
 .language-menu button {
@@ -654,5 +656,10 @@ kbd.key {
 .dialog .by { display: block; margin: 3px 0 0; font-size: 13px; font-weight: 400; color: #7a6a55; }
 .dialog .by a { color: #2f5a9c; text-decoration: underline; text-decoration-color: #c9d6ee; text-underline-offset: 3px; text-decoration-thickness: 2px; }
 .dialog .by a:hover { text-decoration-color: #3d6db5; }
+
+/* ── Khmer (`i18n/km`): the town's monospace stack has no Khmer glyphs, so this language asks for a Khmer face and the room its stacked marks need ── */
+:lang(km) { font-family: "Khmer UI", "Khmer Sangam MN", "Noto Sans Khmer", "Noto Serif Khmer", "Khmer OS", ui-monospace, monospace; }
+:lang(km) .dialog p, :lang(km) .panel p, :lang(km) .guide p, :lang(km) .sheet p { line-height: 1.6; }
+
 
 
