@@ -188,12 +188,12 @@ export const page = {
 នៅលំដាប់បច្ចុប្បន្ន: ${signed(f.net)}/នាទី (រាល់កាក់ ពលបាក់ កាត់បន្តិច និងគ្រប់គ្រង)`,
     },
     clock: {
-      paused: "ផ្ដាច់ពេល",
+      paused: "ផ្អាក",
       /** Under the clock: "year 2 · winter in 3:20 (hard)". `until` is one of the three below. */
       year: (year: number, until: string): string => `ឆ្នាំ ${year} · ${until}`,
-      winter: (severity: WinterId, spring: string): string => `${winters[severity]} កន្លែង · កើនឡើងក្នុង ${spring}`,
-      winterIn: (left: string, coming: WinterId): string => `កន្លែង កន្លែង ${left} (${winters[coming]})`,
-      noMoreWinters: "កន្លែងមិនមែកទេកន្លែងនេះកន្លែង",
+      winter: (severity: WinterId, spring: string): string => `${winters[severity]} · និទាឃរដូវក្នុង ${spring}`,
+      winterIn: (left: string, coming: WinterId): string => `រដូវរងាក្នុង ${left} (${winters[coming]})`,
+      noMoreWinters: "គ្មានរដូវរងាទៀតក្នុងអាណត្តិនេះ",
       /** The clock on hover: the season, the almanac's next two winters (`null`: beyond the term), and what each kind does to a catch (percent). */
       title: (c: { readonly winter: boolean; readonly coming: WinterId | null; readonly after: WinterId | null; readonly fishing: Readonly<Record<WinterId, number>> }): string =>
         `${c.winter ? "រដូវរងា៖ វាលស្រែស្ងប់ ការនេសាទយឺត ហើយផ្ទះបរិភោគលឿនជាង" : "ពេលវេលាដែលនៅសល់ក្នុងអាណត្តិ"}\nប្រតិទិន៖ រដូវរងាខាងមុខគឺ ${c.coming === null ? "ហួសអាណត្តិ" : winters[c.coming]} បន្ទាប់មក ${c.after === null ? "ហួសអាណត្តិ" : winters[c.after]}។\nស្រាល៖ នេសាទ ${c.fishing.mild}%។ ធម្មតា៖ ${c.fishing.normal}%។ ធ្ងន់៖ យូរជាងមួយដងកន្លះ នេសាទ ${c.fishing.hard}% ហើយផ្ទះកំដៅមានហានិភ័យភ្លើង។`,
